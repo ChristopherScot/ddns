@@ -81,7 +81,7 @@ func (c *route53Client) upsert(ctx context.Context, zone string, hosts []string,
 			ResourceRecordSet: &types.ResourceRecordSet{
 				Name:            &host,
 				Type:            types.RRTypeA,
-				TTL:             ptr(int64(recordTTL)),
+				TTL:             new(int64(recordTTL)),
 				ResourceRecords: []types.ResourceRecord{{Value: &value}},
 			},
 		})
@@ -111,7 +111,7 @@ func (c *route53Client) remove(ctx context.Context, zone, host, addr string) err
 			ResourceRecordSet: &types.ResourceRecordSet{
 				Name:            &name,
 				Type:            types.RRTypeA,
-				TTL:             ptr(int64(recordTTL)),
+				TTL:             new(int64(recordTTL)),
 				ResourceRecords: []types.ResourceRecord{{Value: &value}},
 			},
 		}}},
@@ -124,5 +124,3 @@ func (c *route53Client) remove(ctx context.Context, zone, host, addr string) err
 func unqualify(name string) string {
 	return strings.TrimSuffix(name, ".")
 }
-
-func ptr[T any](v T) *T { return &v }
